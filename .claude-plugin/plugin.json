@@ -1,0 +1,9 @@
+{
+  "name": "grouped-material-ui",
+  "version": "1.0.0",
+  "description": "Design and build app screens, widgets and websites in the look of Hushroom: grouped pieces, shapes that answer a choice, one hue for everything. With Flutter and web starter kits.",
+  "author": { "name": "Focusfuse", "url": "https://focusfuse.co.in" },
+  "homepage": "https://focusfuse.co.in/hushroom/",
+  "license": "MIT",
+  "keywords": ["material-3", "material-design", "design-system", "flutter", "css", "ui"]
+}

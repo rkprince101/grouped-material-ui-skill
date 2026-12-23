@@ -1,0 +1,201 @@
+/* Grouped Material: one hue builds every surface, Lexend in 400 and 600,
+   groups 24 outside, 6 inside, 2 apart, and a chosen piece changes shape.
+   No borders, shadows or divider lines.
+
+   Set --h on :root for the accent. For a teal, a yellow or a green take the
+   values from `scripts/palette.py <hue> --as css`: some hues need a darker
+   primary or a deeper container to stay readable. */
+
+:root {
+  color-scheme: light;
+  --h: 12; --ps: 55%; --pl: 40%; --cs: 88%; --cl: 91%;
+
+  --surface: hsl(var(--h) 30% 96%);
+  --on-surface: hsl(var(--h) 15% 11%);
+  --on-surface-variant: hsl(var(--h) 8% 36%);
+  --primary: hsl(var(--h) var(--ps) var(--pl));
+  --on-primary: #fff;
+  --primary-container: hsl(var(--h) var(--cs) var(--cl));
+  --on-primary-container: hsl(var(--h) 62% 17%);
+  --secondary-container: hsl(var(--h) 34% 87%);
+  --on-secondary-container: hsl(var(--h) 30% 17%);
+  --card: hsl(var(--h) 40% 99%);
+  --container: hsl(var(--h) 32% 93%);
+  --container-high: hsl(var(--h) 28% 91%);
+  --container-highest: hsl(var(--h) 24% 88%);
+  --outline-variant: hsl(var(--h) 14% 84%);
+  --inverse-surface: hsl(var(--h) 12% 20%);
+  --on-inverse-surface: hsl(var(--h) 20% 95%);
+  --error: hsl(356 64% 44%);
+  --on-error: #fff;
+
+  /* the tones of a coloured thing, from its own hue --c */
+  --item-solid: 48% 40%; --item-on: 0% 100%; --item-mid: 48% 82%; --item-soft: 55% 92%; --item-ink: 50% 24%;
+
+  --out: 24px; --in: 6px; --gap: 2px;
+  --move: cubic-bezier(.2, 0, 0, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+:root[data-accent="teal"] { --h: 192; --pl: 36%; }
+:root[data-accent="blue"] { --h: 215; }
+:root[data-accent="purple"] { --h: 275; }
+:root[data-accent="plum"] { --h: 330; }
+:root[data-accent="green"] { --h: 155; --ps: 40%; --pl: 30%; --cs: 38%; --cl: 86%; }
+
+/* ui.js puts data-theme on <html>, from the person's choice or the system's. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: hsl(var(--h) 14% 7%);
+  --on-surface: hsl(var(--h) 10% 93%);
+  --on-surface-variant: hsl(var(--h) 8% 68%);
+  --primary: hsl(var(--h) 86% 82%);
+  --on-primary: hsl(var(--h) 60% 13%);
+  --primary-container: hsl(var(--h) 40% 27%);
+  --on-primary-container: hsl(var(--h) 90% 92%);
+  --secondary-container: hsl(var(--h) 14% 25%);
+  --on-secondary-container: hsl(var(--h) 40% 90%);
+  --card: hsl(var(--h) 12% 11%); /* on a large page a step lighter than the page, not darker */
+  --container: hsl(var(--h) 14% 15%);
+  --container-high: hsl(var(--h) 12% 18%);
+  --container-highest: hsl(var(--h) 12% 24%);
+  --outline-variant: hsl(var(--h) 8% 28%);
+  --inverse-surface: hsl(var(--h) 10% 90%);
+  --on-inverse-surface: hsl(var(--h) 14% 14%);
+  --error: hsl(356 90% 78%);
+  --on-error: hsl(356 80% 14%);
+  --item-solid: 50% 66%; --item-on: 40% 12%; --item-mid: 30% 30%; --item-soft: 22% 19%; --item-ink: 60% 84%;
+}
+:root[data-theme="dark"][data-accent="green"] { --primary: hsl(var(--h) 45% 70%); --primary-container: hsl(var(--h) 28% 27%); }
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { background: var(--surface); color: var(--on-surface); font: 400 16px/1.5 Lexend, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, b, strong { font-weight: 600; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(28px, 6vw, 64px); }
+h2 { font-size: clamp(28px, 4vw, 44px); }
+h3 { font-size: 16px; line-height: 1.3; }
+button, input, textarea { font: inherit; color: inherit; border: none; background: none; }
+button { cursor: pointer; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--on-surface-variant); }
+.icon { font-family: "Material Symbols Rounded"; font-size: 22px; line-height: 1; width: 1em; overflow: hidden; flex-shrink: 0; font-variation-settings: "FILL" 1; user-select: none; }
+
+/* A group stacked: cards, rows, fields. */
+.group { display: grid; gap: var(--gap); }
+.group > * { background: var(--card); border-radius: var(--in); }
+.group > :first-child { border-top-left-radius: var(--out); border-top-right-radius: var(--out); }
+.group > :last-child { border-bottom-left-radius: var(--out); border-bottom-right-radius: var(--out); }
+
+/* A group side by side: segments, a button pair, tools. The chosen piece
+   squares up at an end and rounds out between. */
+.pieces { display: flex; gap: var(--gap); }
+.pieces > * {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 20px;
+  background: var(--container-high); border-radius: var(--in); font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: border-radius .25s var(--move), background .2s, color .2s;
+}
+.pieces > :first-child { border-radius: var(--out) var(--in) var(--in) var(--out); }
+.pieces > :last-child { border-radius: var(--in) var(--out) var(--out) var(--in); }
+.pieces > :only-child { border-radius: var(--out); }
+.pieces > [aria-pressed="true"], .pieces > [aria-selected="true"], .pieces > [aria-current] { background: var(--primary-container); color: var(--on-primary-container); border-radius: var(--out); }
+.pieces > [aria-pressed="true"]:is(:first-child, :last-child),
+.pieces > [aria-selected="true"]:is(:first-child, :last-child),
+.pieces > [aria-current]:is(:first-child, :last-child) { border-radius: var(--in); }
+.pieces > .primary { background: var(--primary); color: var(--on-primary); }
+.pieces > .danger { background: var(--error); color: var(--on-error); }
+.pieces.tall > * { min-height: 56px; font-size: 16px; }
+
+/* A card on its own, and the one highlight of a page. */
+.card { background: var(--card); border-radius: var(--out); padding: 20px 24px; }
+.card.lead { background: var(--primary-container); color: var(--on-primary-container); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 999px;
+  background: var(--container-high); font-weight: 600; text-decoration: none; transition: border-radius .25s var(--move), filter .2s;
+}
+.btn.primary { background: var(--primary); color: var(--on-primary); }
+.btn:hover { border-radius: 16px; }
+.btn:active { border-radius: 12px; }
+
+/* Rows */
+.row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px 16px; text-align: left; text-decoration: none; transition: background .2s, border-radius .25s var(--move); }
+.row > :nth-child(2):not(:last-child), .row .grow { flex: 1; min-width: 0; }
+.row b { display: block; font-size: 16px; line-height: 1.3; }
+.row small { display: block; font-size: 14px; line-height: 1.3; margin-top: 2px; color: var(--on-surface-variant); }
+.row[aria-selected="true"] { background: var(--primary-container); color: var(--on-primary-container); border-radius: var(--out); }
+.row[aria-selected="true"]:is(:first-child, :last-child) { border-radius: var(--in); }
+.row[aria-selected="true"] small { color: inherit; }
+.tile { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; background: var(--primary-container); color: var(--on-primary-container); }
+
+/* A coloured thing that can be done: <button class="row item" style="--c:215" aria-pressed="false"> */
+.item { min-height: 68px; padding: 8px 12px; }
+.item .tile { background: hsl(var(--c) var(--item-soft)); color: hsl(var(--c) var(--item-ink)); transition: background .25s, color .25s; }
+.item[aria-pressed="true"] { background: hsl(var(--c) var(--item-mid)); color: hsl(var(--c) var(--item-ink)); }
+.item[aria-pressed="true"] small { color: inherit; }
+.item[aria-pressed="true"] .tile { background: hsl(var(--c) var(--item-solid)); color: hsl(var(--c) var(--item-on)); }
+.tick { width: 40px; height: 40px; margin: 4px; flex-shrink: 0; color: hsl(var(--c) var(--item-solid)); }
+.tick .shape { fill: transparent; stroke: currentColor; stroke-width: 2; }
+.tick .mark { fill: none; stroke: hsl(var(--c) var(--item-on)); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset .25s var(--move) .05s; }
+.tick .cookie { display: none; fill: currentColor; }
+[aria-pressed="true"] .tick .shape { display: none; }
+[aria-pressed="true"] .tick .cookie { display: block; }
+[aria-pressed="true"] .tick .mark { stroke-dashoffset: 0; }
+[aria-pressed="true"] .tick { animation: pop .45s var(--spring); }
+@keyframes pop { from { transform: scale(.7) rotate(-20deg); } }
+
+/* One segment a thing: <div class="score"><i style="--c:215; --v:1"></i>… */
+.score { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.score i { height: 8px; border-radius: 4px; background: linear-gradient(hsl(var(--c) var(--item-solid)) 0 0) left / calc(var(--v, 0) * 100%) 100% no-repeat var(--container-highest); transition: background-size .5s var(--move); }
+
+/* A field is a card of a group, its label inside: <label class="field"><span>Name</span><input></label> */
+.field { display: block; padding: 12px 16px 8px; cursor: text; transition: background .2s; }
+.field span { display: block; font-size: 12px; font-weight: 600; color: var(--on-surface-variant); }
+.field input, .field textarea { width: 100%; outline: none; padding: 4px 0; resize: vertical; }
+.field ::placeholder { color: var(--on-surface-variant); opacity: 1; }
+.field:focus-within ::placeholder { color: inherit; opacity: .8; }
+.field:focus-within { background: var(--primary-container); color: var(--on-primary-container); }
+.field:focus-within span { color: inherit; }
+
+/* The wavy ring: <svg class="ring" data-value=".38" viewBox="0 0 280 280">, drawn by ui.js */
+.ring { width: 100%; overflow: visible; }
+.ring path { fill: none; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.ring .track { stroke: var(--container-highest); }
+.ring .wave { stroke: var(--primary); }
+
+/* The floating bar, on a phone. */
+.bar {
+  position: fixed; z-index: 50; left: 50%; bottom: max(8px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  width: min(480px, 100% - 32px); display: grid; gap: var(--gap); transition: transform .24s var(--move);
+}
+.bar.away { transform: translate(-50%, calc(100% + 24px)); }
+.bar nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; height: 80px; padding: 0 8px; background: var(--container); border-radius: var(--out); }
+.bar .pieces + nav { border-radius: var(--in) var(--in) var(--out) var(--out); }
+.bar .pieces > * { background: var(--container); min-height: 56px; }
+.bar .pieces > :first-child { border-bottom-left-radius: var(--in); }
+.bar .pieces > :last-child { border-bottom-right-radius: var(--in); }
+.bar .pieces > .lead { background: var(--primary-container); color: var(--on-primary-container); }
+.bar nav a { display: grid; justify-items: center; gap: 4px; font-size: 12px; text-decoration: none; }
+.bar nav .icon { width: 64px; height: 32px; border-radius: 999px; display: grid; place-items: center; font-variation-settings: "FILL" 0; color: var(--on-surface-variant); transition: background .2s; }
+.bar nav [aria-current] { font-weight: 600; }
+.bar nav [aria-current] .icon { background: var(--primary-container); color: var(--on-primary-container); font-variation-settings: "FILL" 1; }
+
+/* A message, with Undo as a piece of its group. Drawn by ui.js. */
+.snack { position: fixed; z-index: 60; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(480px, 100% - 32px); display: flex; gap: var(--gap); animation: rise .25s var(--move); font-size: 14px; font-weight: 600; }
+.bar ~ .snack { bottom: calc(80px + 72px + env(safe-area-inset-bottom)); }
+.snack > * { min-height: 56px; display: flex; align-items: center; padding: 12px 16px; border-radius: var(--out); }
+.snack p { flex: 1; background: var(--inverse-surface); color: var(--on-inverse-surface); }
+.snack p:not(:only-child) { border-radius: var(--out) var(--in) var(--in) var(--out); }
+.snack button { background: var(--primary); color: var(--on-primary); border-radius: var(--in) var(--out) var(--out) var(--in); }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 16px); } }
+
+/* Two panes: the first leads, the second supports it. */
+.panes { display: grid; gap: 20px; }
+@media (min-width: 900px) { .panes { grid-template-columns: 5fr 4fr; gap: 32px; align-items: start; } .bar { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

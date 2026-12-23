@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="Lexend, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Pieces of a group: 24 outside, 6 where they meet, 2 apart. A chosen piece at an end squares up, one between others rounds out.">
+  <rect width="960" height="400" rx="32" fill="#F8F3F2"/>
+  <g font-size="15" fill="#635855">
+    <text x="48" y="56" font-size="18" font-weight="600" fill="#201A18">One group, cut into pieces</text>
+    <g fill="#FEFCFB">
+      <path d="M72 80H372a24 24 0 0 1 24 24V136a6 6 0 0 1-6 6H54a6 6 0 0 1-6-6V104a24 24 0 0 1 24-24Z"/>
+      <rect x="48" y="144" width="348" height="62" rx="6"/>
+      <path d="M54 208H390a6 6 0 0 1 6 6V246a24 24 0 0 1-24 24H72a24 24 0 0 1-24-24V214a6 6 0 0 1 6-6Z"/>
+    </g>
+    <g font-weight="600" fill="#201A18" font-size="16"><text x="72" y="117">Water</text><text x="72" y="181">Light</text><text x="72" y="245">Last repotted</text></g>
+    <g text-anchor="end"><text x="372" y="117">Every 5 days</text><text x="372" y="181">Bright</text><text x="372" y="245">May</text></g>
+    <text x="48" y="312"><tspan font-weight="600" fill="#9E442E">24</tspan> outside the group,  <tspan font-weight="600" fill="#9E442E">6</tspan> where pieces meet,</text>
+    <text x="48" y="336"><tspan font-weight="600" fill="#9E442E">2</tspan> apart. No lines, no outlines, no shadows.</text>
+
+    <text x="484" y="56" font-size="18" font-weight="600" fill="#201A18">The chosen piece changes shape</text>
+    <g fill="#EEE4E2">
+      <rect x="626" y="80" width="140" height="56" rx="6"/>
+      <path d="M774 80H884a24 24 0 0 1 24 24V112a24 24 0 0 1-24 24H774a6 6 0 0 1-6-6V86a6 6 0 0 1 6-6Z"/>
+      <path d="M508 176H618a6 6 0 0 1 6 6V226a6 6 0 0 1-6 6H508a24 24 0 0 1-24-24V200a24 24 0 0 1 24-24Z"/>
+      <path d="M774 176H884a24 24 0 0 1 24 24V208a24 24 0 0 1-24 24H774a6 6 0 0 1-6-6V182a6 6 0 0 1 6-6Z"/>
+    </g>
+    <g fill="#FCDBD4"><rect x="484" y="80" width="140" height="56" rx="6"/><rect x="626" y="176" width="140" height="56" rx="24"/></g>
+    <g font-weight="600" text-anchor="middle" fill="#201A18"><text x="696" y="113">Week</text><text x="838" y="113">Month</text><text x="554" y="209">Day</text><text x="838" y="209">Month</text></g>
+    <g font-weight="600" text-anchor="middle" fill="#4E1E12"><text x="554" y="113">Day</text><text x="696" y="209">Week</text></g>
+    <text x="484" y="160" font-size="14">At an end, it squares up.</text>
+    <text x="484" y="256" font-size="14">Between others, it rounds out.</text>
+    <text x="484" y="312">So a choice is visible by shape,</text>
+    <text x="484" y="336">not only by colour.</text>
+  </g>
+</svg>

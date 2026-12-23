@@ -1,0 +1,12 @@
+{
+  "name": "focusfuse",
+  "description": "Skills from the makers of Hushroom",
+  "owner": { "name": "Focusfuse", "url": "https://focusfuse.co.in" },
+  "plugins": [
+    {
+      "name": "grouped-material-ui",
+      "source": "./",
+      "description": "Design and build app screens, widgets and websites in the look of Hushroom. With Flutter and web starter kits."
+    }
+  ]
+}

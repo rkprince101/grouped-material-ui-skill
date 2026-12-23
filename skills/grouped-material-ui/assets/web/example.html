@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-accent="green">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sprig: today</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&family=Material+Symbols+Rounded:FILL@0..1&display=swap">
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js"></script>
+  <style>
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0 16px; }
+    .top h1 { font-size: 28px; }
+    .top p { font-size: 14px; font-weight: 600; }
+    .top .pieces > * { width: 48px; padding: 0; }
+    .label { font-size: 16px; margin: 20px 4px 8px; }
+    .split { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .split span { font-size: 22px; font-weight: 600; }
+    .ring-box { position: relative; width: 260px; margin: 8px auto 20px; }
+    .ring-box div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+    .ring-box b { font-size: 56px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    main { padding-bottom: 180px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <div><h1>Today</h1><p class="muted">Tuesday, 22 December</p></div>
+      <div class="pieces" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="light" aria-label="Light"><span class="icon" aria-hidden="true">light_mode</span></button>
+        <button type="button" data-set-theme="dark" aria-label="Dark"><span class="icon" aria-hidden="true">dark_mode</span></button>
+      </div>
+    </header>
+    <div class="panes">
+      <section>
+        <div class="card">
+          <div class="split"><h2 style="font-size:16px">Looked after</h2><span id="share">38%</span></div>
+          <div class="score" id="score"><i style="--c:215;--v:1"></i><i style="--c:95;--v:.5"></i><i style="--c:38"></i><i style="--c:330"></i></div>
+        </div>
+        <h2 class="label">Due today</h2>
+        <div class="group" id="plants">
+          <button type="button" class="row item" style="--c:215" aria-pressed="true"><span class="tile"><span class="icon" aria-hidden="true">water_drop</span></span><span><b>Monstera</b><small>Water, 300 ml</small></span><svg class="tick"></svg></button>
+          <button type="button" class="row item" style="--c:95" aria-pressed="false"><span class="tile"><span class="icon" aria-hidden="true">eco</span></span><span><b>Basil</b><small>Pick 6 leaves</small></span><svg class="tick"></svg></button>
+          <button type="button" class="row item" style="--c:38" aria-pressed="false"><span class="tile"><span class="icon" aria-hidden="true">sunny</span></span><span><b>Snake plant</b><small>Turn to the light</small></span><svg class="tick"></svg></button>
+          <button type="button" class="row item" style="--c:330" aria-pressed="false"><span class="tile"><span class="icon" aria-hidden="true">local_florist</span></span><span><b>Orchid</b><small>Mist the roots</small></span><svg class="tick"></svg></button>
+        </div>
+      </section>
+      <section>
+        <div class="card">
+          <div class="ring-box"><svg class="ring" viewBox="0 0 280 280" data-value=".38" role="img" aria-label="Lamp, 38 percent"></svg><div><b>3:42</b><span class="muted">hours of light left</span></div></div>
+          <div class="pieces" role="group" aria-label="Light"><button type="button" aria-pressed="true">Lamp</button><button type="button" aria-pressed="false">Sun</button><button type="button" aria-pressed="false">Shade</button></div>
+        </div>
+        <h2 class="label">New plant</h2>
+        <form class="group" onsubmit="event.preventDefault(); ui.snack('Plant added')">
+          <label class="field"><span>Name</span><input name="name" autocomplete="off"></label>
+          <label class="field"><span>Where it stands</span><input name="place" autocomplete="off" placeholder="Kitchen window"></label>
+          <div style="padding:12px"><div class="pieces tall"><button type="reset">Clear</button><button class="primary">Add plant</button></div></div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <div class="bar">
+    <div class="pieces"><button type="button">Photo</button><button type="button" class="lead">Add</button></div>
+    <nav aria-label="Pages">
+      <a href="#" aria-current="page"><span class="icon" aria-hidden="true">home</span>Today</a>
+      <a href="#"><span class="icon" aria-hidden="true">light_mode</span>Light</a>
+      <a href="#"><span class="icon" aria-hidden="true">yard</span>Plants</a>
+      <a href="#"><span class="icon" aria-hidden="true">tune</span>More</a>
+    </nav>
+  </div>
+  <script>
+    const plants = [...document.querySelectorAll("#plants .item")];
+    const show = () => {
+      const bars = document.querySelectorAll("#score i");
+      let sum = 0;
+      plants.forEach((p, i) => {
+        const on = p.getAttribute("aria-pressed") === "true";
+        const v = on ? 1 : 0;
+        bars[i].style.setProperty("--v", v); sum += v;
+      });
+      document.querySelector("#share").textContent = Math.round((sum / plants.length) * 100) + "%";
+    };
+    show();
+    plants.forEach((p) => p.addEventListener("click", () => {
+      const was = p.getAttribute("aria-pressed");
+      const set = (v) => { p.setAttribute("aria-pressed", v); show(); };
+      set(String(was !== "true"));
+      if (was !== "true") ui.snack(p.querySelector("b").textContent + " looked after", { undo: () => set(was) });
+    }));
+    document.querySelectorAll('.pieces[aria-label="Light"] button').forEach((b) => b.addEventListener("click", () =>
+      b.parentElement.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)))));
+  </script>
+</body>
+</html>
